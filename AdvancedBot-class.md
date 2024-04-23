@@ -73,4 +73,13 @@ The playing function of the bot. Called when it is the bot's turn to play.
     * `make0()`
 ## update_player_position(self)
 Compute the threshold position number of the player. Calculated by number of active players - (the index of the player in queue + 1).
-  * Returns: nothing
+  * Doesn't return anything
+## update_strategy_thresholds(self)
+Update threshold values for all strategies (make1, make2, make4).
+  * Doesn't return anything
+## compute_ehs_happy(self)
+Compute **EHS** (effective hand strength) using the happier version of the effective hand strength, i.e. the optimistic one that only accounts for PPOT (potential of winning) and ignoring NPOT (potential of losing). Modifies the **EHS** value of the class instance. Mostly used for aggressive playstyles
+  * Returns: `int`
+## compute_ehs_sad(self)
+Compute **EHS** using the sadder version of the effective hand strength, i.e. the pessimistic one that  accounts for PPOT (potential of winning) and NPOT (potential of losing). Modifies the **EHS** value of the class instance. Mostly used for passive playstyles
+  * Returns: `int`
