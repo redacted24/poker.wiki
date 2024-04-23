@@ -73,4 +73,4 @@ The playing function of the bot. Called when it is the bot's turn to play.
     * `make0()`
 ## update_player_position(self)
 Compute the threshold position number of the player. Calculated by number of active players - (the index of the player in queue + 1).
-  8 Returns: nothing
+  * Returns: nothing
