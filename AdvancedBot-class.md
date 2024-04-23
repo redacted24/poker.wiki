@@ -40,3 +40,37 @@ Takes the chosen strategy based on tightness from **preflop_strategy_values**
 The number of players to play before it goes back to the player who started the round (small blind in most rounds except pre-flop). Used to help calculate IR thresholds for preflop play.
 * Type: `int`
 * Default value: `0`
+* Allowed values: `0`, `1`, `2`, `3` for a 4 player game
+### strategy_thresholds
+A dictionary with the thresholds for each strategy. This dictionary will be updated every game (because the **thresholds_position** of each player changes)
+* Type: `dict`
+* Default value:
+<br>![image](https://github.com/redacted24/poker/assets/46847115/dae0c0bf-87ee-4075-b6ed-1d02b879d495)
+### ehs_thresholds
+The **effective hand strength** thresholds for the different strategy, depending on bot tightness.
+* Type: `dict`
+* Default value:
+<br>![image](https://github.com/redacted24/poker/assets/46847115/34278d2c-4968-40d1-ae11-6dca66d921fc)
+### IR
+The IR or **Income Rate** of the bot hand, used to calculate preflop strategy.
+* Type: `int`
+* Default value: `0`
+## play(self)
+The playing function of the bot. Called when it is the bot's turn to play.
+* Returns: an action, either
+  * During preflop:
+    * `call()` 
+    * `make4()` 
+    * `make2()`
+    * `call2()`
+    * `make1()`
+    * `call1()`
+    * `make0()`
+  * After preflop:
+    * `make2()`
+    * `make1()`
+    * `check()`
+    * `make0()`
+## update_player_position(self)
+Compute the threshold position number of the player. Calculated by number of active players - (the index of the player in queue + 1).
+  8 Returns: nothing
